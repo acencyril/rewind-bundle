@@ -4,6 +4,8 @@ Versions are git tags (`v0.1.0`), published on Packagist.
 
 ## Unreleased
 
+- Run the tests on PHP 8.5 too, without the null array key deprecation when ordering the recorded rows.
+
 - The undo page uses the `rewind` translation domain, with English and French and an English fallback without the translator.
 
 - `rewind:list --format=json` prints what the agents did, or one action row by row, as JSON, with hidden values still hidden.

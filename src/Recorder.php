@@ -232,7 +232,7 @@ final class Recorder implements ResetInterface
                     }
                 }
             }
-            $order = static fn (array $w): int => $plan->removed[$w['deleting']] ?? -1;
+            $order = static fn (array $w): int => null === $w['deleting'] ? -1 : ($plan->removed[$w['deleting']] ?? -1);
             uasort($plan->watched, static fn (array $a, array $b): int => $order($a) <=> $order($b));
             array_push($changes, ...$plan->found);
             foreach ($plan->added as [$table, $row]) {
